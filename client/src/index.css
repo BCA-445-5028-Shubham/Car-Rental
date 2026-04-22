@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+
+@import "tailwindcss";
+
+*{
+  font-family: "Outfit", sans-serif;
+}
+
+.leaflet-container{
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+@theme {
+  --color-primary: #2563EB;
+  --color-primary-dull: #1F58D8;
+  --color-light: #F1F5F9;
+  --color-borderColor: #c4c7d2;
+}
+
+.hero-gallery-track{
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  align-items: center;
+  animation: hero-gallery-scroll 30s linear infinite;
+}
+
+.hero-gallery-card{
+  width: min(44rem, 88vw);
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.4rem;
+  background: linear-gradient(180deg, rgba(255,255,255,0.62), rgba(255,255,255,0.18));
+  padding: 0.4rem;
+  box-shadow: 0 22px 45px rgba(15, 23, 42, 0.12);
+}
+
+.hero-gallery-card:nth-child(odd){
+  transform: translateY(-10px);
+}
+
+.hero-gallery-card:nth-child(even){
+  transform: translateY(10px);
+}
+
+.hero-gallery-image{
+  height: 42vh;
+}
+
+.hero-gallery-card-glow{
+  position: absolute;
+  inset: auto 18% 0;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.22);
+  filter: blur(20px);
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.hero-gallery-overlay{
+  position: absolute;
+  inset: 0.4rem;
+  border-radius: 1.1rem;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 28%, rgba(15,23,42,0.18) 100%),
+    linear-gradient(120deg, rgba(255,255,255,0.22), rgba(255,255,255,0));
+  pointer-events: none;
+}
+
+.hero-gallery-shell::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top center, rgba(255,255,255,0.45), transparent 48%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-gallery-edge{
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6rem;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-gallery-edge-left{
+  left: 0;
+  background: linear-gradient(90deg, rgba(241,245,249,0.95), rgba(241,245,249,0));
+}
+
+.hero-gallery-edge-right{
+  right: 0;
+  background: linear-gradient(270deg, rgba(241,245,249,0.95), rgba(241,245,249,0));
+}
+
+.hero-gallery-track:hover{
+  animation-play-state: paused;
+}
+
+.hero-gallery-track:hover .hero-gallery-card{
+  filter: saturate(1.05);
+}
+
+.hero-gallery-track:hover .hero-gallery-card-glow{
+  opacity: 1;
+}
+
+@keyframes hero-gallery-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 0.5rem));
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-gallery-image{
+    height: 68vh;
+  }
+}
